@@ -1,0 +1,57 @@
+# 🔧 Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+
+# 🧪 Тести
+htmlcov/
+.tox/
+.coverage
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.pytest_cache/
+
+# 📦 Віртуальне середовище
+venv/
+env/
+ENV/
+.venv/
+.virtualenv/
+
+# 🔐 Секрети та конфігурації
+*.env
+.env.*
+instance/
+config.py
+
+# 🧱 База даних
+*.sqlite3
+*.db
+
+# 🖼️ IDE/Editor специфікації
+.vscode/
+.idea/
+*.swp
+*.sublime-project
+*.sublime-workspace
+
+# 📦 Пакети
+__pypackages__/
+pip-wheel-metadata/
+
+# 🧪 Docker (якщо використовуєш)
+*.pid
+*.pid.lock
+
+# 📁 OS специфікації
+.DS_Store
+Thumbs.db

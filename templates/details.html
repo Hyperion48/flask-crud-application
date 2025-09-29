@@ -1,0 +1,66 @@
+{% extends 'base.html' %} {% block head %}
+<div class="content">
+  <title>Datalist</title>
+  {% endblock %} {% block body %} {% if current_user.is_authenticated %}
+
+  <h1>User {{ user.id }}</h1>
+
+  <h3>Name: {{ user.username }}</h3>
+  <h3>Role: {{ user.role }}</h3>
+  <h3>Description: {{ user.description }}</h3>
+
+  <button onclick="deletePerson('{{ user.id }}')">Delete</button>
+  <a href="{{ url_for('details', id=user.id) }}">Details</a>
+
+  <ul style="list-style-type: none; padding-left: 0">
+    {% for user in users %}
+    <li>
+      {{ user.username }}
+      <a href="{{ url_for('details', id=user.id) }}">Details</a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  {% else %}
+  <ul style="list-style-type: none; padding-left: 0">
+    {% for user in users %}
+    <li>
+      {{ user.username }}
+      <button onclick="deletePerson('{{ user.id }}')">Delete</button>
+      <a href="{{ url_for('details', id=user.id) }}">Details</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <script type="text/javascript">
+    function deleteUser(id) {
+      fetch(`/delete_user/${id}`, {
+        method: "DELETE",
+      })
+        .then((response) => {
+          if (response.ok) {
+            window.location.reload();
+          } else {
+            console.error("Failed to delete user with id:", id);
+          }
+        })
+        .catch((error) => {
+          console.error("Error during fetching:", error);
+        });
+    }
+  </script>
+
+  <a href="{{ url_for('index') }}">Home</a>
+
+  <div>
+    {% with messages = get_flashed_messages() %} {% if messages %}
+    <ul>
+      {% for message in messages %}
+      <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %} {% endwith %}
+  </div>
+</div>
+{% endblock %}

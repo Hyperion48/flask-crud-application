@@ -1,0 +1,35 @@
+{% extends 'base.html' %} {% block head %}
+<title>All Users</title>
+{% endblock %} {% block body %}
+<div class="content">
+  <ul style="list-style-type: none; padding-left: 0">
+    {% for user in users %}
+    <li>
+      <h3>{{ user.username }}</h3>
+      {% if current_user.is_authenticated %}
+      <button onclick="deletePerson('{{ user.id }}')">Delete</button>
+      <a href="{{ url_for('details', id=user.id) }}">Details</a>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+<script>
+  function deletePerson(id) {
+    fetch(`/delete_user/${id}`, {
+      method: "DELETE",
+    })
+      .then((response) => {
+        if (response.ok) {
+          window.location.reload();
+        } else {
+          console.error("Failed to delete item with id: ", id);
+        }
+      })
+      .catch((error) => {
+        console.error("Error during fetching:", error);
+      });
+  }
+</script>
+
+{% endblock %}
